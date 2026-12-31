@@ -10,7 +10,7 @@ published: true
 
 A denoising diffusion probabilistic model (DDPM) uses two Markov chains. The forward chain gradually adds Gaussian noise to a data sample. The learned reverse chain starts from Gaussian noise and generates a sample by removing noise one step at a time.
 
-| ![DDPM_Forward_Reverse](./img/DDPM_Forward_Reverse.png)      |
+| ![DDPM_Forward_Reverse](../img/DDPM_Forward_Reverse.png)     |
 | ------------------------------------------------------------ |
 | **Fig:** Illustration of denoising diffusion probabilistic models. Note that the generated sample is not exactly the same as the data sample. |
 
