@@ -839,6 +839,7 @@ $$
 | Pixel value $$X_0=Q(Y)$$ |  128   |  128   |  129   |  127   |  128   |  130   |
 
 Every draw in $$[127.5,128.5)$$ maps to 128. Although $$P(Y=128\mid\boldsymbol{x}_1)=0$$, the interval has positive probability. With $$\Phi$$ denoting the standard normal cumulative distribution function,
+
 $$
 \begin{aligned}
 p_\theta(X_0=128\mid\boldsymbol{x}_1)
