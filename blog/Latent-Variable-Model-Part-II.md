@@ -10,9 +10,13 @@ published: true
 
 A denoising diffusion probabilistic model (DDPM) uses two Markov chains. The forward chain gradually adds Gaussian noise to a data sample. The learned reverse chain starts from Gaussian noise and generates a sample by removing noise one step at a time.
 
-| ![DDPM_Forward_Reverse](../img/DDPM_Forward_Reverse.png)     |
-| ------------------------------------------------------------ |
-| **Fig:** Illustration of denoising diffusion probabilistic models. Note that the generated sample is not exactly the same as the data sample. |
+|      |
+| ---- |
+|      |
+
+![DDPM_Forward_Reverse](../img/DDPM_Forward_Reverse.png)
+
+**Fig. 1:** *Illustration of denoising diffusion probabilistic models. Note that the generated sample is not exactly the same as the data sample.*
 
 # 1. The forward diffusion process
 
@@ -939,7 +943,7 @@ $$
 
 ![A clean flower, its noisy observation, the quantized decoder mean Q(../img/DDPM_Gaussian_Decoder.png), a quantized Gaussian draw Q(Y), the reconstruction cost map and a red-channel probability distribution](../img/DDPM_Gaussian_Decoder.png)
 
-*The example uses two photographs distributed with scikit-learn under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The filter is fitted on [china.jpg](https://www.flickr.com/photos/danielbuechele/6061409035/) from danielbuechele's Flickr photostream. The figure shows [flower.jpg](https://www.flickr.com/photos/vultilion/6056698931/) from Vultilion's Flickr photostream. Both photos were center-cropped, resized and processed with Gaussian noise.*
+**Fig. 2:** *The example uses two photographs distributed with scikit-learn under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The filter is fitted on [china.jpg](https://www.flickr.com/photos/danielbuechele/6061409035/) from danielbuechele's Flickr photostream. The figure shows [flower.jpg](https://www.flickr.com/photos/vultilion/6056698931/) from Vultilion's Flickr photostream. Both photos were center-cropped, resized and processed with Gaussian noise.*
 
 **Image quantization** produces one 8-bit value per channel, either $$Q(\mu_\theta)$$ from the decoder mean (03) or $$Q(Y)$$ from a Gaussian draw (04).
 
