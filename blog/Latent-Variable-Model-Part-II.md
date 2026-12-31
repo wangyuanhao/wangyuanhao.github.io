@@ -834,17 +834,11 @@ $$
 
 **Example.** Suppose $$m_\theta=128$$ and $$s=1$$. Here are six possible draws and the corresponding pixel values.
 
-| Draw of $$Y$$ | Pixel value $$X_0=Q(Y)$$ |
-| ------------: | -----------------------: |
-|        127.81 |                      128 |
-|        128.32 |                      128 |
-|        129.17 |                      129 |
-|        126.92 |                      127 |
-|        128.48 |                      128 |
-|        129.63 |                      130 |
+| Draw of $$Y$$            | 127.81 | 128.32 | 129.17 | 126.92 | 128.48 | 129.63 |
+| ------------------------ | :----: | :----: | :----: | :----: | :----: | :----: |
+| Pixel value $$X_0=Q(Y)$$ |  128   |  128   |  129   |  127   |  128   |  130   |
 
 Every draw in $$[127.5,128.5)$$ maps to 128. Although $$P(Y=128\mid\boldsymbol{x}_1)=0$$, the interval has positive probability. With $$\Phi$$ denoting the standard normal cumulative distribution function,
-
 $$
 \begin{aligned}
 p_\theta(X_0=128\mid\boldsymbol{x}_1)
@@ -943,7 +937,7 @@ $$
 \end{aligned}
 $$
 
-![A clean flower, its noisy observation, the quantized decoder mean Q(../img/DDPM_Gaussian_Decoder.png), a quantized Gaussian draw Q(Y), the reconstruction cost map and a red-channel probability distribution](DDPM_Gaussian_Decoder.png)
+![A clean flower, its noisy observation, the quantized decoder mean Q(../img/DDPM_Gaussian_Decoder.png), a quantized Gaussian draw Q(Y), the reconstruction cost map and a red-channel probability distribution](../img/DDPM_Gaussian_Decoder.png)
 
 *The example uses two photographs distributed with scikit-learn under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The filter is fitted on [china.jpg](https://www.flickr.com/photos/danielbuechele/6061409035/) from danielbuechele's Flickr photostream. The figure shows [flower.jpg](https://www.flickr.com/photos/vultilion/6056698931/) from Vultilion's Flickr photostream. Both photos were center-cropped, resized and processed with Gaussian noise.*
 
