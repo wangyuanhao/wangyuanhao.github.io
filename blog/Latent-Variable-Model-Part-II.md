@@ -653,6 +653,10 @@ $$
 
 Line 4 computes the reverse mean in Eq. (25). Lines 5–6 implement Eq. (27) with fresh noise at each step except the last. The predicted noise $$\hat{\boldsymbol{\epsilon}}$$ determines the mean, while $$\boldsymbol{z}_t$$ supplies the randomness of the reverse transition.
 
+![minimal_ddpm_demo](../img/minimal_ddpm_demo.png)
+
+**Fig. 2:** *Results of an implementation demo.*
+
 # Appendix A. The score function and Langevin dynamics
 
 ## A.1. What does the noise predictor learn?
@@ -940,7 +944,7 @@ $$
 
 ![A clean flower, its noisy observation, the quantized decoder mean Q(../img/DDPM_Gaussian_Decoder.png), a quantized Gaussian draw Q(Y), the reconstruction cost map and a red-channel probability distribution](../img/DDPM_Gaussian_Decoder.png)
 
-**Fig. 2:** *The example uses two photographs distributed with scikit-learn under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The filter is fitted on [china.jpg](https://www.flickr.com/photos/danielbuechele/6061409035/) from danielbuechele's Flickr photostream. The figure shows [flower.jpg](https://www.flickr.com/photos/vultilion/6056698931/) from Vultilion's Flickr photostream. Both photos were center-cropped, resized and processed with Gaussian noise.*
+**Fig. 3:** *The example uses two photographs distributed with scikit-learn under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The filter is fitted on [china.jpg](https://www.flickr.com/photos/danielbuechele/6061409035/) from danielbuechele's Flickr photostream. The figure shows [flower.jpg](https://www.flickr.com/photos/vultilion/6056698931/) from Vultilion's Flickr photostream. Both photos were center-cropped, resized and processed with Gaussian noise.*
 
 **Image quantization** produces one 8-bit value per channel, either $$Q(\mu_\theta)$$ from the decoder mean (03) or $$Q(Y)$$ from a Gaussian draw (04).
 
