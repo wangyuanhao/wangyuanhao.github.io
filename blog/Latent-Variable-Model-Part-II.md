@@ -407,36 +407,38 @@ L_{t-1}-C_t
 \boldsymbol{x}_t-\frac{\beta_t}{\sqrt{1-\bar{\alpha}_t}}\,\boldsymbol{\epsilon}
 \right)
 -\boldsymbol{\mu}_\theta(\boldsymbol{x}_t,t)
-\right\|_2^2\right].
+\right\|_2^2\right]. \\
+& = \mathbb{E}_{\boldsymbol{x}_0,\boldsymbol{\epsilon}}
+\left[\frac{1}{2\sigma_t^2}\left\|\frac{\beta_t}{\sqrt{\alpha_{t}}\sqrt{1-\bar{\alpha}_t}}\left[ \frac{\sqrt{\alpha_{t}}\sqrt{1-\bar{\alpha}_t}}{\beta_{t}}\left(\frac{1}{\sqrt{\alpha}_{t}}\boldsymbol{x}_{t}- \boldsymbol{\mu}_{\theta}(\boldsymbol{x}_{t}, t)\right)  - \boldsymbol{\epsilon}\right]
+\right\|_2^2\right]. 
 \end{aligned}
 \tag{24}
 $$
 
-Given $$\boldsymbol{x}_t$$ and $$t$$, the only unknown quantity in the target on the second line of Eq. (24) is the noise $$\boldsymbol{\epsilon}$$. Let $$\boldsymbol{\epsilon}_\theta(\boldsymbol{x}_t,t)$$ predict this noise. The corresponding estimate of the clean sample is
+Let 
+
+$$
+\boldsymbol{\epsilon}_\theta(\boldsymbol{x}_t,t)=\frac{\sqrt{\alpha_{t}}\sqrt{1-\bar{\alpha}_t}}{\beta_{t}}\left(\frac{1}{\sqrt{\alpha}_{t}}\boldsymbol{x}_{t}- \boldsymbol{\mu}_{\theta}(\boldsymbol{x}_{t}, t)\right)
+\tag{25}
+$$
+
+be the noise predictor. Then we have
+
+$$
+\boldsymbol{\mu}_\theta(\boldsymbol{x}_t,t)=\frac{1}{\sqrt{\alpha_t}}\left(
+\boldsymbol{x}_t-
+\frac{\beta_t}{\sqrt{1-\bar{\alpha}_t}}\,
+\boldsymbol{\epsilon}_\theta(\boldsymbol{x}_t,t)
+\right).
+$$
+
+The corresponding estimate of the clean sample is
 
 $$
 \hat{\boldsymbol{x}}_{0,\theta}(\boldsymbol{x}_t,t)
 =\frac{\boldsymbol{x}_t-\sqrt{1-\bar{\alpha}_t}\,
 \boldsymbol{\epsilon}_\theta(\boldsymbol{x}_t,t)}
 {\sqrt{\bar{\alpha}_t}}.
-$$
-
-Substituting this estimate into the posterior mean gives the parameterization
-
-$$
-\begin{aligned}
-\boldsymbol{\mu}_\theta(\boldsymbol{x}_t,t)
-&=\tilde{\boldsymbol{\mu}}_t\!\left(
-\boldsymbol{x}_t,\hat{\boldsymbol{x}}_{0,\theta}(\boldsymbol{x}_t,t)
-\right)\\
-&=\frac{1}{\sqrt{\alpha_t}}
-\left(
-\boldsymbol{x}_t-
-\frac{\beta_t}{\sqrt{1-\bar{\alpha}_t}}\,
-\boldsymbol{\epsilon}_\theta(\boldsymbol{x}_t,t)
-\right).
-\end{aligned}
-\tag{25}
 $$
 
 Substituting Eq. (25) into Eq. (24) cancels the terms involving $$\boldsymbol{x}_t$$ outside the noise predictor. This yields the weighted mean squared error
@@ -698,7 +700,7 @@ $$
 \boldsymbol{s}_p(\boldsymbol{x})=\frac{\boldsymbol{\mu}-\boldsymbol{x}}{\sigma^2}.
 $$
 
-The score points toward the Gaussian mean. For example, if $$p=\mathcal N(2,1)$$, the score is $$+2$$ at $$x=0$$, zero at $$x=2$$, and $$-2$$ at $$x=4$$. In each case we differentiate with respect to the observation. During training, the optimizer takes a different gradient, $$\nabla_\theta L$$, to update the weights of the network.
+The score points toward the Gaussian mean. For example, if $$p=\mathcal N(2,1)$$, the score is $$+2$$ at $$x=0$$, zero at $$x=2$$, and $$-2$$ at $$x=4$$. In each case we differentiate with respect to the observation.
 
 ## A.3. From the conditional score to the marginal score
 
@@ -774,8 +776,7 @@ $$
 
 The two minus signs cancel. The correction that subtracts predicted noise in Eq. (27) therefore points along the estimated score.
 
-To see why a sampler adds noise while denoising, consider overdamped Langevin dynamics for a fixed, smooth target density $$p$$. Let $$\tau$$ denote continuous time and let $$\boldsymbol{W}_\tau$$ be standard Brownian motion. One common convention is
-
+<mark>To see why a sampler adds noise while denoising</mark>, consider overdamped Langevin dynamics for a fixed, smooth target density $$p$$. Let $$\tau$$ denote continuous time and let $$\boldsymbol{W}_\tau$$ be standard Brownian motion. One common convention is
 $$
 \mathrm d\boldsymbol{u}_\tau
 =\nabla\log p(\boldsymbol{u}_\tau)\,\mathrm d\tau
